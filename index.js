@@ -289,15 +289,21 @@ app.delete('/users/:id', (req, res) => {
   (async () => {
     const id = Number(req.params.id);
     if (dbConnected && UserModel) {
-      const resDoc = await UserModel.deleteOne({ id });
-      if (resDoc.deletedCount === 0) return res.status(404).json({ error: 'User not found' });
-      return res.status(204).end();
+      const deleted = await UserModel.findOneAndDelete({ id }).lean();
+      if (!deleted) return res.status(404).json({ error: 'User not found' });
+      return res.json({
+        message: 'User deleted successfully',
+        user: { id: deleted.id, name: deleted.name, email: deleted.email, role: deleted.role }
+      });
     }
     const idx = users.findIndex(u => u.id === id);
     if (idx === -1) return res.status(404).json({ error: 'User not found' });
-    users.splice(idx, 1);
+    const [deleted] = users.splice(idx, 1);
     saveData();
-    res.status(204).end();
+    res.json({
+      message: 'User deleted successfully',
+      user: { id: deleted.id, name: deleted.name, email: deleted.email, role: deleted.role }
+    });
   })();
 });
 
