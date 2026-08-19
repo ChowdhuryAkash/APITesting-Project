@@ -1,0 +1,19 @@
+{
+  "name": "api-testing-backend",
+  "version": "1.0.0",
+  "description": "Express-based API testing backend with many endpoint types and static data",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "multer": "^1.4.4",
+    "mongoose": "^7.5.0",
+    "ws": "^8.13.0"
+  }
+}
